@@ -1,14 +1,25 @@
 import { meta } from './workspace'
+import { migrateState } from './versioning'
 import type { State } from './types'
 
-const key = meta.slug + ':workspace:v1'
+const key = meta.slug + ':workspace:v2'
+const legacyKey = meta.slug + ':workspace:v1'
+
+function parse(raw: string | null): State | undefined {
+  if (!raw) return undefined
+  try {
+    return migrateState(JSON.parse(raw))
+  } catch {
+    return undefined
+  }
+}
 
 export function readState(): State | undefined {
   try {
-    const data = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
-    if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    const current = parse(localStorage.getItem(key))
+    if (current) return current
+    // 兼容版本化之前的本地存档：迁移一次，下次写入即落到 v2 键。
+    return parse(localStorage.getItem(legacyKey))
   } catch {
     return undefined
   }

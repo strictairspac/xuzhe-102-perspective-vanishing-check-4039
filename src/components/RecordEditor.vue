@@ -31,6 +31,7 @@ function finish(message: string) {
         <label class="field"><span>记录分组</span><input v-model="item.group" /></label>
         <div class="form-grid compact"><FieldInput v-for="field in fields" :key="field.key" :field="field"
           :value="item.values[field.key] ?? ''" @change="item.values[field.key] = $event" /></div>
+        <p class="editor-version-hint">仅 x1 / y1 / x2 / y2 四个线位坐标的改动会发布新线位版本，并作废该版本之前未签发的演算；名称、分组、备注与权重不触发版本更新。</p>
         <label class="field"><span>备注</span><textarea v-model="item.note" rows="2" /></label>
         <p v-if="error" class="feedback" role="alert">{{ error }}</p>
         <div class="actions action-row"><AppButton primary type="submit">保存记录</AppButton>

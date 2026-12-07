@@ -4,7 +4,7 @@ defineProps<{ metrics: Metric[] }>()
 </script>
 
 <template>
-  <dl class="metrics"><div v-for="metric in metrics" :key="metric.label" class="metric">
+  <dl class="metrics"><div v-for="metric in metrics" :key="metric.label" class="metric" :data-metric="metric.label">
     <dt>{{ metric.label }}</dt><dd><strong>{{ metric.value }}</strong><small>{{ metric.detail }}</small></dd>
   </div></dl>
 </template>
